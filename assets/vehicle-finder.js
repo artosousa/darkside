@@ -42,6 +42,52 @@
     Volvo: ['S60', 'V60', 'XC40', 'XC60', 'XC90']
   };
 
+  var submodels = {
+    'Acura|Integra': ['GS-R', 'Type R', 'Type S'],
+    'Acura|MDX': ['Type S'],
+    'Acura|RSX': ['Type S'],
+    'Acura|TL': ['Type S'],
+    'Acura|TLX': ['Type S'],
+    'BMW|1 Series': ['E82', 'E88', 'F20'],
+    'BMW|2 Series': ['F22'],
+    'BMW|3 Series': ['328i', '335i', 'E36', 'E46', 'E90', 'E92', 'E93', 'F30'],
+    'BMW|4 Series': ['F32', 'F36'],
+    'BMW|5 Series': ['E60', 'F10'],
+    'BMW|6 Series': ['E63', 'E64'],
+    'BMW|M2': ['F87'],
+    'BMW|M3': ['E36', 'E46', 'E90', 'E92', 'F80'],
+    'BMW|M4': ['F82'],
+    'BMW|M5': ['E60', 'F10'],
+    'BMW|M6': ['E63'],
+    'BMW|X1': ['E84', 'F48', 'xDrive28i'],
+    'BMW|X3': ['F25'],
+    'BMW|X5': ['E70', 'F15'],
+    'BMW|X6': ['E71', 'F16'],
+    'BMW|Z4': ['E85', 'E89'],
+    'Dodge|Challenger': ['Demon', 'Hellcat', 'Scat Pack', 'SRT'],
+    'Dodge|Charger': ['Hellcat', 'Scat Pack', 'SRT'],
+    'Dodge|Durango': ['SRT'],
+    'Dodge|Viper': ['SRT'],
+    'Ford|F-150': ['Raptor'],
+    'Ford|Fiesta': ['ST'],
+    'Ford|Focus': ['RS', 'ST'],
+    'Ford|Mustang': ['GT', 'GT500', 'Shelby'],
+    'Honda|Civic': ['DX', 'EX', 'FK8', 'FL5', 'LX', 'Si', 'Sport', 'Type R'],
+    'Jeep|Grand Cherokee': ['SRT', 'Trackhawk'],
+    'Lexus|GS': ['F Sport'],
+    'Lexus|IS': ['F Sport'],
+    'Lexus|NX': ['F Sport'],
+    'Lexus|RC': ['F Sport'],
+    'Subaru|Impreza': ['STI'],
+    'Subaru|WRX': ['STI'],
+    'Toyota|4Runner': ['TRD', 'TRD Off Road', 'TRD Pro'],
+    'Toyota|Camry': ['TRD'],
+    'Toyota|RAV4': ['Hybrid', 'TRD'],
+    'Toyota|Sequoia': ['TRD Pro'],
+    'Toyota|Tacoma': ['TRD', 'TRD Off Road', 'TRD Pro', 'TRD Sport'],
+    'Toyota|Tundra': ['Limited', 'SR5', 'TRD', 'TRD Pro']
+  };
+
   var aliases = {
     Chevrolet: '(Chevrolet OR Chevy)',
     'Mercedes-Benz': '(Mercedes-Benz OR Mercedes)',
@@ -57,6 +103,7 @@
   var model = root.querySelector('[data-vehicle-model]');
   var submodel = root.querySelector('[data-vehicle-submodel]');
   var modelList = root.querySelector('[data-vehicle-models]');
+  var submodelList = root.querySelector('[data-vehicle-submodels]');
   var status = root.querySelector('[data-vehicle-status]');
   var announceFrame = 0;
 
@@ -80,9 +127,48 @@
     });
   }
 
+  function submodelsForModel() {
+    var makeValue = make.value.trim();
+    var modelValue = model.value.trim().toLowerCase();
+    var names = models[makeValue] || [];
+    var canonical = '';
+    names.forEach(function (name) {
+      if (name.toLowerCase() === modelValue) canonical = name;
+    });
+    if (!canonical) return [];
+    return submodels[makeValue + '|' + canonical] || [];
+  }
+
+  function fillSubmodels(clearInvalid) {
+    if (!submodelList) return;
+    var list = submodelsForModel();
+    submodelList.innerHTML = '';
+    list.forEach(function (name) {
+      var option = document.createElement('option');
+      option.value = name;
+      submodelList.appendChild(option);
+    });
+    if (clearInvalid && submodel && submodel.value && list.indexOf(submodel.value) === -1) {
+      submodel.value = '';
+    }
+  }
+
   if (make) {
-    make.addEventListener('change', fillModels);
+    make.addEventListener('change', function () {
+      fillModels();
+      fillSubmodels(true);
+    });
     fillModels();
+  }
+
+  if (model) {
+    model.addEventListener('input', function () {
+      fillSubmodels(false);
+    });
+    model.addEventListener('change', function () {
+      fillSubmodels(true);
+    });
+    fillSubmodels(false);
   }
 
   function heading() {

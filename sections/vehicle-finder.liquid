@@ -88,22 +88,7 @@
       <label class="vehicle-finder__field">
         <span>{{ section.settings.submodel_label | escape }}</span>
         <input data-vehicle-submodel name="vehicle_submodel" type="text" list="VehicleSubmodels-{{ section.id }}" autocomplete="off">
-        <datalist id="VehicleSubmodels-{{ section.id }}">
-          <option value="Hybrid"></option>
-          <option value="Limited"></option>
-          <option value="Platinum"></option>
-          <option value="Raptor"></option>
-          <option value="Si"></option>
-          <option value="Sport"></option>
-          <option value="SRT"></option>
-          <option value="ST"></option>
-          <option value="STI"></option>
-          <option value="TRD"></option>
-          <option value="TRD Pro"></option>
-          <option value="Type R"></option>
-          <option value="Type S"></option>
-          <option value="WRX"></option>
-        </datalist>
+        <datalist id="VehicleSubmodels-{{ section.id }}" data-vehicle-submodels></datalist>
       </label>
       <button class="button vehicle-finder__submit" type="submit">{{ section.settings.button_label | escape }}</button>
       <p class="vehicle-finder__hint">{{ section.settings.hint | escape }}</p>
