@@ -80,12 +80,23 @@
     'Lexus|RC': ['F Sport'],
     'Subaru|Impreza': ['STI'],
     'Subaru|WRX': ['STI'],
-    'Toyota|4Runner': ['TRD', 'TRD Off Road', 'TRD Pro'],
+    'Toyota|4Runner': ['Limited', 'SR5', 'Sport'],
     'Toyota|Camry': ['TRD'],
     'Toyota|RAV4': ['Hybrid', 'TRD'],
     'Toyota|Sequoia': ['TRD Pro'],
     'Toyota|Tacoma': ['TRD', 'TRD Off Road', 'TRD Pro', 'TRD Sport'],
     'Toyota|Tundra': ['Limited', 'SR5', 'TRD', 'TRD Pro']
+  };
+
+  var submodelYears = {
+    'Toyota|4Runner': [
+      { from: 2010, to: 2013, names: ['Limited', 'SR5', 'Trail'] },
+      { from: 2014, to: 2014, names: ['Limited', 'SR5', 'SR5 Premium', 'Trail', 'Trail Premium'] },
+      { from: 2015, to: 2016, names: ['Limited', 'SR5', 'SR5 Premium', 'Trail', 'Trail Premium', 'TRD Pro'] },
+      { from: 2017, to: 2021, names: ['Limited', 'SR5', 'SR5 Premium', 'TRD Off-Road', 'TRD Off-Road Premium', 'TRD Pro'] },
+      { from: 2022, to: 2024, names: ['Limited', 'SR5', 'SR5 Premium', 'TRD Off-Road', 'TRD Off-Road Premium', 'TRD Pro', 'TRD Sport'] },
+      { from: 2025, to: 2027, names: ['Limited', 'Platinum', 'SR5', 'TRD Off-Road', 'TRD Off-Road Premium', 'TRD Pro', 'TRD Sport', 'TRD Sport Premium', 'Trailhunter'] }
+    ]
   };
 
   var aliases = {
@@ -136,7 +147,15 @@
       if (name.toLowerCase() === modelValue) canonical = name;
     });
     if (!canonical) return [];
-    return submodels[makeValue + '|' + canonical] || [];
+    var key = makeValue + '|' + canonical;
+    var yearValue = parseInt(year && year.value, 10);
+    var ranges = submodelYears[key];
+    if (ranges && yearValue) {
+      for (var i = 0; i < ranges.length; i++) {
+        if (yearValue >= ranges[i].from && yearValue <= ranges[i].to) return ranges[i].names;
+      }
+    }
+    return submodels[key] || [];
   }
 
   function fillSubmodels(clearInvalid) {
@@ -169,6 +188,12 @@
       fillSubmodels(true);
     });
     fillSubmodels(false);
+  }
+
+  if (year) {
+    year.addEventListener('change', function () {
+      fillSubmodels(true);
+    });
   }
 
   function heading() {
