@@ -1,0 +1,137 @@
+{{ 'vehicle-finder.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'vehicle-finder.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  .vehicle-finder-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vehicle-finder-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div
+  class="vehicle-finder vehicle-finder-{{ section.id }} gradient color-{{ section.settings.color_scheme }}"
+  data-vehicle-finder
+  data-search-url="{{ routes.search_url }}"
+  data-error="{{ section.settings.error_message | escape }}"
+  data-results-prefix="{{ section.settings.results_prefix | escape }}"
+>
+  <div class="page-width vehicle-finder__bar">
+    <p class="vehicle-finder__title">{{ section.settings.heading | escape }}</p>
+    <form class="vehicle-finder__form" action="{{ routes.search_url }}" method="get">
+      <label class="vehicle-finder__field">
+        <span>{{ section.settings.year_label | escape }}</span>
+        <select data-vehicle-year name="vehicle_year" required>
+          <option value="">{{ section.settings.select_label | escape }}</option>
+          {%- for year in (1965..2027) reversed -%}
+            <option value="{{ year }}">{{ year }}</option>
+          {%- endfor -%}
+        </select>
+      </label>
+      <label class="vehicle-finder__field">
+        <span>{{ section.settings.make_label | escape }}</span>
+        <select data-vehicle-make name="vehicle_make" required>
+          <option value="">{{ section.settings.select_label | escape }}</option>
+          <option>Acura</option>
+          <option>Alfa Romeo</option>
+          <option>Audi</option>
+          <option>BMW</option>
+          <option>Buick</option>
+          <option>Cadillac</option>
+          <option>Chevrolet</option>
+          <option>Chrysler</option>
+          <option>Dodge</option>
+          <option>Ferrari</option>
+          <option>Fiat</option>
+          <option>Ford</option>
+          <option>Genesis</option>
+          <option>GMC</option>
+          <option>Honda</option>
+          <option>Hummer</option>
+          <option>Hyundai</option>
+          <option>Infiniti</option>
+          <option>Jaguar</option>
+          <option>Jeep</option>
+          <option>Kia</option>
+          <option>Land Rover</option>
+          <option>Lexus</option>
+          <option>Lincoln</option>
+          <option>Maserati</option>
+          <option>Mazda</option>
+          <option>Mercedes-Benz</option>
+          <option>Mini</option>
+          <option>Mitsubishi</option>
+          <option>Nissan</option>
+          <option>Pontiac</option>
+          <option>Porsche</option>
+          <option>Ram</option>
+          <option>Scion</option>
+          <option>Subaru</option>
+          <option>Suzuki</option>
+          <option>Tesla</option>
+          <option>Toyota</option>
+          <option>Volkswagen</option>
+          <option>Volvo</option>
+        </select>
+      </label>
+      <label class="vehicle-finder__field">
+        <span>{{ section.settings.model_label | escape }}</span>
+        <input data-vehicle-model name="vehicle_model" type="text" list="VehicleModels-{{ section.id }}" autocomplete="off">
+        <datalist id="VehicleModels-{{ section.id }}" data-vehicle-models></datalist>
+      </label>
+      <label class="vehicle-finder__field">
+        <span>{{ section.settings.submodel_label | escape }}</span>
+        <input data-vehicle-submodel name="vehicle_submodel" type="text" list="VehicleSubmodels-{{ section.id }}" autocomplete="off">
+        <datalist id="VehicleSubmodels-{{ section.id }}">
+          <option value="Hybrid"></option>
+          <option value="Limited"></option>
+          <option value="Platinum"></option>
+          <option value="Raptor"></option>
+          <option value="Si"></option>
+          <option value="Sport"></option>
+          <option value="SRT"></option>
+          <option value="ST"></option>
+          <option value="STI"></option>
+          <option value="TRD"></option>
+          <option value="TRD Pro"></option>
+          <option value="Type R"></option>
+          <option value="Type S"></option>
+          <option value="WRX"></option>
+        </datalist>
+      </label>
+      <button class="button vehicle-finder__submit" type="submit">{{ section.settings.button_label | escape }}</button>
+      <p class="vehicle-finder__hint">{{ section.settings.hint | escape }}</p>
+      <p class="visually-hidden" aria-live="polite" data-vehicle-status></p>
+    </form>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Shop by vehicle",
+  "tag": "section",
+  "class": "vehicle-finder-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by vehicle" },
+    { "type": "text", "id": "year_label", "label": "Year label", "default": "Year" },
+    { "type": "text", "id": "make_label", "label": "Make label", "default": "Make" },
+    { "type": "text", "id": "model_label", "label": "Model label", "default": "Model" },
+    { "type": "text", "id": "submodel_label", "label": "Submodel label", "default": "Submodel" },
+    { "type": "text", "id": "select_label", "label": "Empty option", "default": "Select" },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Find parts" },
+    { "type": "text", "id": "hint", "label": "Hint", "default": "Model and submodel are optional. A trim or chassis code such as Type R or FK8 works too." },
+    { "type": "text", "id": "error_message", "label": "Error message", "default": "Choose a year and a make." },
+    { "type": "text", "id": "results_prefix", "label": "Results heading", "default": "Parts for" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-4" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 40, "step": 2, "unit": "px", "label": "Top padding", "default": 16 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 40, "step": 2, "unit": "px", "label": "Bottom padding", "default": 16 }
+  ],
+  "presets": [{ "name": "Shop by vehicle" }]
+}
+{% endschema %}

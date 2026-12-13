@@ -1,0 +1,80 @@
+.vehicle-finder__bar {
+  display: grid;
+  gap: 1rem;
+}
+
+.vehicle-finder__title {
+  margin: 0;
+  font-size: 1.3rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.vehicle-finder__form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin: 0;
+}
+
+.vehicle-finder__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  font-size: 1.2rem;
+}
+
+.vehicle-finder__field input,
+.vehicle-finder__field select {
+  width: 100%;
+  min-height: 4.4rem;
+  margin: 0;
+  padding: 0 1rem;
+  color: rgb(var(--color-foreground));
+  background: transparent;
+  border: 0.1rem solid rgba(var(--color-foreground), 0.45);
+  border-radius: 0;
+  font: inherit;
+}
+
+.vehicle-finder__field input:focus-visible,
+.vehicle-finder__field select:focus-visible {
+  outline: 0.2rem solid rgba(var(--color-foreground), 0.5);
+  outline-offset: 0.2rem;
+}
+
+.vehicle-finder__submit {
+  min-height: 4.4rem;
+  grid-column: 1 / -1;
+}
+
+.vehicle-finder__hint {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: rgba(var(--color-foreground), 0.75);
+  font-size: 1.2rem;
+}
+
+@media screen and (min-width: 750px) {
+  .vehicle-finder__form {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  }
+
+  .vehicle-finder__submit {
+    grid-column: auto;
+    align-self: end;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .vehicle-finder__bar {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    column-gap: 2.4rem;
+  }
+
+  .vehicle-finder__title {
+    padding-bottom: 1.2rem;
+  }
+}

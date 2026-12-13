@@ -25,6 +25,7 @@
       "block_order": [
         "announcement-bar-0"
       ],
+      "disabled": true,
       "settings": {
         "color_scheme": "",
         "show_line_separator": true,
@@ -113,10 +114,29 @@
         "padding_top": 20,
         "padding_bottom": 20
       }
+    },
+    "vehicle-finder": {
+      "type": "vehicle-finder",
+      "settings": {
+        "heading": "Shop by vehicle",
+        "year_label": "Year",
+        "make_label": "Make",
+        "model_label": "Model",
+        "submodel_label": "Submodel",
+        "select_label": "Select",
+        "button_label": "Find parts",
+        "hint": "Model and submodel are optional. A trim or chassis code such as Type R or FK8 works too.",
+        "error_message": "Choose a year and a make.",
+        "results_prefix": "Parts for",
+        "color_scheme": "scheme-4",
+        "padding_top": 16,
+        "padding_bottom": 16
+      }
     }
   },
   "order": [
     "announcement-bar",
-    "header"
+    "header",
+    "vehicle-finder"
   ]
 }
