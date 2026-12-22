@@ -1496,3 +1496,17 @@ a.product__text {
   margin-left: auto;
   margin-right: auto;
 }
+
+.free-shipping-note {
+  margin: -0.2rem 0 1.2rem;
+  max-width: 34rem;
+  color: #111111;
+  font-size: 1.4rem;
+  line-height: 1.35;
+}
+
+.product--no-media .free-shipping-note {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}

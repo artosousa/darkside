@@ -187,7 +187,8 @@
       "duties_included": "Duties included.",
       "duties_and_taxes_included": "Duties and taxes included.",
       "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> calculated at checkout.",
-      "free_shipping": "Free Shipping"
+      "free_shipping": "Free Shipping",
+      "free_shipping_note": "Free ground shipping in the lower 48 states. Shipping is additional for Hawaii, Alaska, Guam, Puerto Rico, and international orders."
     },
     "modal": {
       "label": "Media gallery"
