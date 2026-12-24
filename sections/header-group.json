@@ -88,10 +88,18 @@
             "title": "Apparel",
             "link_list": "apparel"
           }
+        },
+        "nav_menu_electronics": {
+          "type": "nav_menu",
+          "settings": {
+            "title": "Electronics",
+            "link_list": "electronics"
+          }
         }
       },
       "block_order": [
         "nav_menu_tVqp8x",
+        "nav_menu_electronics",
         "nav_menu_MrjNKL",
         "nav_menu_cV9Lt4",
         "nav_menu_Yie44R",
