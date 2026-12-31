@@ -95,6 +95,20 @@
             "title": "Electronics",
             "link_list": "electronics"
           }
+        },
+        "nav_menu_overland": {
+          "type": "nav_menu",
+          "settings": {
+            "title": "Overland",
+            "link_list": "overland-preview"
+          }
+        },
+        "nav_menu_powersports": {
+          "type": "nav_menu",
+          "settings": {
+            "title": "Powersports",
+            "link_list": "powersports-preview"
+          }
         }
       },
       "block_order": [
@@ -105,6 +119,8 @@
         "nav_menu_Yie44R",
         "nav_menu_6EGgLn",
         "nav_menu_GWCrwX",
+        "nav_menu_overland",
+        "nav_menu_powersports",
         "nav_menu_yxem77"
       ],
       "settings": {
