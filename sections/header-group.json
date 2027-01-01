@@ -107,7 +107,7 @@
           "type": "nav_menu",
           "settings": {
             "title": "Powersports",
-            "link_list": "powersports-preview"
+            "link_list": "powersports-preview-v2"
           }
         }
       },
